@@ -158,7 +158,7 @@ function buildEnvs() {
 function envMissing(e) {
   let need;
   if (e.type === 'es') {
-    need = String(e.transport || 'kibana') === 'es' ? ['host', 'user', 'pass'] : ['kibana', 'user', 'pass'];
+    need = String(e.transport || 'kibana') === 'es' ? ['host', 'user', 'pass', 'root'] : ['kibana', 'user', 'pass', 'root'];
   } else {
     need = ['sshHost', 'root'];
   }
@@ -619,6 +619,7 @@ async function esServices(env) {
 
 /** 生产某服务下的日志文件：最近 6 小时出现过的 path 取文件名 */
 async function esFiles(env, svcId) {
+  if (!env.root) throw new Error('该 ES 环境未配置日志路径前缀（root），无法定位 log.file.path');
   const svc = parseSvc(svcId);
   const prefix = svc.kind === 'file' ? env.root + '/' : env.root + '/' + svc.name + '/';
   const body = {
@@ -1277,6 +1278,7 @@ function validateSetupEnvs(list) {
       if (t === 'es' && !String(e.host || '').trim()) errors.push(who + '：缺少 ES 地址');
       if (!String(e.user || '').trim()) errors.push(who + '：缺少用户名');
       if (!String(e.pass || '').trim()) errors.push(who + '：缺少密码');
+      if (!String(e.root || '').trim()) errors.push(who + '：缺少日志路径前缀（ES 中 log.file.path 的前缀，如 /data/logs）');
     } else {
       errors.push(who + '：数据来源只能是 SSH / Kibana 代理 / ES 直连');
     }

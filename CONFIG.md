@@ -42,7 +42,7 @@
 | `id` | ✔ | 环境唯一标识，出现在 URL（`?env=test`）与本地存档；只能含字母、数字、`.` `_` `-` |
 | `label` | — | 顶栏显示名，省略则用 `id` |
 | `transport` | ✔ | `ssh` / `kibana` / `es` |
-| `root` | ✔(ssh) | 日志根目录；ES 环境里作为 `log.file.path` 的前缀过滤条件 |
+| `root` | ✔ | 日志根目录（SSH）或 ES 中 `log.file.path` 的前缀（如 `/data/logs`），**ES/Kibana 环境也必填** |
 
 ### SSH 专有
 

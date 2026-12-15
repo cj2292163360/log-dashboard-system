@@ -2420,7 +2420,7 @@
         field('index', '索引模式', e.index, { ph: 'log*' }) +
         field('user', '用户名', e.user, { required: true }) +
         field('pass', '密码', e.pass, { required: true, type: 'password' }) +
-        field('root', '日志路径前缀（可选）', e.root, { ph: '/data/logs' }) +
+        field('root', '日志路径前缀', e.root, { required: true, ph: '/data/logs' }) +
         (e.transport === 'es'
           ? '<label class="se-check"><input type="checkbox" data-k="insecure" data-bool="1"' + (String(e.insecure) === '1' ? ' checked' : '') + '><span>跳过 TLS 证书校验（自签证书时勾选）</span></label>'
           : '');
