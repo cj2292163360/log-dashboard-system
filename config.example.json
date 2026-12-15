@@ -1,0 +1,47 @@
+{
+  "_说明": "复制为 config.local.json 填写真实值；也可以用页面向导自动生成。字段含义见 DEPLOY.md 第 2.3 节",
+  "ENVS": [
+    {
+      "id": "test",
+      "label": "测试",
+      "transport": "ssh",
+      "sshHost": "user@test-host",
+      "sshPort": "22",
+      "root": "/path/to/test/logs",
+      "layout": "nested"
+    },
+    {
+      "id": "pre",
+      "label": "预生产",
+      "transport": "ssh",
+      "sshHost": "user@jump-host",
+      "sshPort": "22",
+      "via": "user@pre-host",
+      "root": "/path/to/pre/logs",
+      "layout": "auto",
+      "exclude": "access\\.log$"
+    },
+    {
+      "id": "prod",
+      "label": "生产",
+      "transport": "kibana",
+      "kibana": "https://kibana.example.com",
+      "index": "log*",
+      "user": "readonly-user",
+      "pass": "change-me",
+      "root": "/path/to/prod/logs"
+    }
+  ],
+  "HOME_DIR": "C:\\\\Users\\\\your-name",
+  "SSH_KEY": "",
+  "SSH_KNOWN": "",
+  "BRAND_NAME": "XX公司",
+  "BRAND_SUB": "日志看板",
+  "BRAND_ICON": "X",
+  "BRAND_COLOR": "#2f6fed",
+  "CORE_FILES": [
+    "info.log",
+    "error.log",
+    "debug.log"
+  ]
+}

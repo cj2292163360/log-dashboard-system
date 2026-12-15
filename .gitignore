@@ -1,0 +1,8 @@
+config.local.json
+.tmp/
+node_modules/
+*.log
+.ssh/
+config.local.json.bak
+.idea/
+.vscode/
